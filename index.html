@@ -56,10 +56,6 @@ cursor:pointer;
 </style>
 </head>
 
-<body>
-
-<div class="container">
-
 <h1>Lux Massage CRM</h1>
 
 <input id="name" placeholder="Имя клиента">
@@ -72,7 +68,38 @@ cursor:pointer;
 
 <p id="result"></p>
 
-</div>
+<script>
+
+const SUPABASE_URL = "https://krarkkoznyjrdvnkdrhb.supabase.co";
+const SUPABASE_KEY = "ТВОЙ_PUBLIC_ANON_KEY";
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function saveClient(){
+
+const name = document.getElementById("name").value;
+const phone = document.getElementById("phone").value;
+const date = document.getElementById("date").value;
+
+const { data, error } = await supabaseClient
+.from("clients")
+.insert([
+{
+full_name:name,
+phone:phone,
+last_visit_date:date
+}
+]);
+
+if(error){
+document.getElementById("result").innerText = error.message;
+}else{
+document.getElementById("result").innerText = "Клиент добавлен";
+}
+
+}
+
+</script>
 
 </body>
 </html>
